@@ -7,7 +7,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Panda, Un osito negro lleno de encanto🖤🐼"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

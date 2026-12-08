@@ -7,7 +7,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Panda, un ós negre ple d'encant🖤🐼"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

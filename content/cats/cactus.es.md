@@ -6,7 +6,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♀ Hembra"
 summary: "Cactus 🌵💚  La Supernena que espera su Oportunidad"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

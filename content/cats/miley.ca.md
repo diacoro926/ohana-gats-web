@@ -2,7 +2,9 @@
 title: "Miley"
 type: "cats"
 images: 
+  - "img/cats/Miley-2.jpeg"
   - "img/cats/Miley-1.jpeg"  
+  - "img/cats/Miley-3.jpeg"  
 age: "🐣 Gatets — 0–6 mesos"
 gender: "🐱♀ Femella"
 summary: "Miley, 🐮 una vaquita amb ganes de tornar a començar 🤍"

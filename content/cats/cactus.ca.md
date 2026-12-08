@@ -6,7 +6,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♀ Femella"
 summary: "🌵💚  La Supernena Cactus a l'espera de la seva oportunitat"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

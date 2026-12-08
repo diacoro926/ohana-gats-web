@@ -6,7 +6,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "Adopción conjunta"
 summary: "Kala y Bombón, dos hermanitos en busca de hogar 🖤🤍"
-adopted: false
+adopted: es
 ---
 
 🐾 **Mis Datos**

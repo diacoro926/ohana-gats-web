@@ -7,7 +7,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "🐱♂ Macho"
 summary: "Ted Mosby: buscando hogar… y prometiendo no contarte la historia en 87 capítulos"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

@@ -6,7 +6,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "adopció conjunta"
 summary: "Kala i Bombón, dos germans petits a la recerca d'un allotjament 🖤🤍"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

@@ -7,7 +7,7 @@ images:
 age: "🐣 Gatets — 0–6 mesos"
 gender: "🐱♂ Mascle"
 summary: "Ted Mosby: Trobar una llar... i prometent no explicar-te la història en 87 capítols"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

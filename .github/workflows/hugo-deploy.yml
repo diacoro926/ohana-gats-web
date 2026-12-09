@@ -1,11 +1,13 @@
-
 name: Deploy Hugo site
 
 on:
   workflow_dispatch:
 
+env:
+  DEPLOYMENT_TAG_RETENTION: '3'
+
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: hugo-deploy
@@ -14,8 +16,17 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
+      - name: Validate tag retention
+        run: |
+          if [[ ! "$DEPLOYMENT_TAG_RETENTION" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::DEPLOYMENT_TAG_RETENTION must be a positive integer."
+            exit 1
+          fi
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -24,33 +35,28 @@ jobs:
 
       - name: Determine next deployment tag
         id: version
+        shell: bash
         run: |
-          git fetch origin --tags --force
-
-          LAST_TAG=$(git tag --list "deploy-v*" --sort=-v:refname | head -n 1)
-
-          if [ -z "$LAST_TAG" ]; then
-            NEXT=1
-          else
-            CURRENT=${LAST_TAG#deploy-v}
-            NEXT=$((CURRENT + 1))
+          set -euo pipefail
+          git fetch origin --tags
+          LAST_TAG=$(git tag --list 'deploy-v*' --sort=-v:refname | sed -n '/^deploy-v[1-9][0-9]*$/p' | sed -n '1p')
+          NEXT=1
+          if [ -n "$LAST_TAG" ]; then
+            NEXT=$(( ${LAST_TAG#deploy-v} + 1 ))
           fi
-
-          TAG="deploy-v${NEXT}"
-
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "Using deployment tag: $TAG"
+          echo "tag=deploy-v${NEXT}" >> "$GITHUB_OUTPUT"
 
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-           hugo-version: '0.156.0'
+          hugo-version: '0.156.0'
+          extended: false
 
       - name: Build site
         run: hugo --minify
 
       - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
@@ -58,46 +64,50 @@ jobs:
           cname: ohanagatsprat.org
 
       - name: Create deployment tag
+        env:
+          DEPLOYMENT_TAG: ${{ steps.version.outputs.tag }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$DEPLOYMENT_TAG" \
+            -m "Deployment $DEPLOYMENT_TAG; source $GITHUB_SHA; workflow $GITHUB_RUN_ID; $(hugo version)"
+          git push origin "refs/tags/$DEPLOYMENT_TAG"
 
-          git tag -a "${{ steps.version.outputs.tag }}" \
-            -m "Deployment ${{ steps.version.outputs.tag }}
-
-          Commit: $GITHUB_SHA
-          Workflow: $GITHUB_RUN_NUMBER
-          Date: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-
-          git push origin "${{ steps.version.outputs.tag }}"
-
-      - name: Housekeeping - keep last 10 deployment tags
+      - name: Prune old deployment tags
+        env:
+          DEPLOYMENT_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          git fetch origin --tags --force
-
-          mapfile -t TAGS < <(git tag --list "deploy-v*" --sort=-v:refname)
-
-          if [ "${#TAGS[@]}" -gt 10 ]; then
-            echo "Removing old deployment tags..."
-
-            for OLD_TAG in "${TAGS[@]:10}"; do
-              echo "Deleting $OLD_TAG"
-              git push origin --delete "$OLD_TAG"
-              git tag -d "$OLD_TAG"
-            done
-          else
-            echo "There are 10 or fewer deployment tags. Nothing to clean up."
+          set -euo pipefail
+          git tag --list 'deploy-v*' --sort=-v:refname |
+            sed -n '/^deploy-v[1-9][0-9]*$/p' > "$RUNNER_TEMP/deployment-tags"
+          head -n "$DEPLOYMENT_TAG_RETENTION" "$RUNNER_TEMP/deployment-tags" > "$RUNNER_TEMP/retained-tags"
+          if ! grep -Fxq "$DEPLOYMENT_TAG" "$RUNNER_TEMP/retained-tags"; then
+            echo "::error::New deployment is absent from the retained tags; refusing cleanup."
+            exit 1
           fi
+          sed "1,${DEPLOYMENT_TAG_RETENTION}d" "$RUNNER_TEMP/deployment-tags" > "$RUNNER_TEMP/old-tags"
+          while IFS= read -r TAG; do
+            git push origin --delete "$TAG"
+            git tag -d "$TAG"
+          done < "$RUNNER_TEMP/old-tags"
 
       - name: Deployment summary
+        env:
+          DEPLOYMENT_TAG: ${{ steps.version.outputs.tag }}
         run: |
           {
-            echo "## Deployment completed"
+            echo "## Deployment published to gh-pages"
             echo ""
-            echo "| Item | Value |"
-            echo "|------|-------|"
-            echo "| Deployment Tag | \`${{ steps.version.outputs.tag }}\` |"
-            echo "| Commit | \`$GITHUB_SHA\` |"
-            echo "| Workflow Run | $GITHUB_RUN_NUMBER |"
-            echo "| Retained Tags | 10 |"
+            echo "- Deployment: $DEPLOYMENT_TAG"
+            echo "- Source: $GITHUB_SHA"
+            echo "- Theme commit: $(git rev-parse HEAD:themes/beautifulhugo)"
+            echo "- Hugo: $(hugo version)"
+            echo "- Retention: last $DEPLOYMENT_TAG_RETENTION deployment tags"
+            echo "- GitHub Pages propagation and live-site checks still require verification."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report incomplete deployment
+        if: failure()
+        run: |
+          echo "::error::Deployment did not finish. Inspect gh-pages and the deployment tags before retrying; publication may have succeeded before tagging or cleanup failed."

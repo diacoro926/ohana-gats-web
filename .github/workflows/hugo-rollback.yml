@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       deployment_tag:
-        description: 'Deployment tag to redeploy (e.g. deploy-v3)'
+        description: 'Retained deployment tag to rebuild (e.g. deploy-v3)'
         required: true
         type: string
 
@@ -18,38 +18,76 @@ concurrency:
 jobs:
   rollback:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      DEPLOYMENT_TAG: ${{ inputs.deployment_tag }}
 
     steps:
+      - name: Validate deployment tag
+        run: |
+          set -euo pipefail
+          if [[ ! "$DEPLOYMENT_TAG" =~ ^deploy-v[1-9][0-9]*$ ]]; then
+            echo "::error::Expected a retained deploy-vN tag."
+            exit 1
+          fi
+
       - name: Checkout deployment tag
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.deployment_tag }}
-          fetch-depth: 0
+          ref: refs/tags/${{ inputs.deployment_tag }}
           submodules: recursive
 
-      - name: Install Hugo
+      - name: Read tagged Hugo settings
+        id: hugo
+        run: |
+          ruby -ryaml -e '
+            workflow = YAML.load_file(".github/workflows/hugo-deploy.yml")
+            steps = workflow.fetch("jobs").fetch("deploy").fetch("steps")
+            installers = steps.select { |step| step.fetch("uses", "").start_with?("peaceiris/actions-hugo@") }
+            abort "Expected exactly one Hugo installer in tagged workflow" unless installers.length == 1
+            settings = installers.first.fetch("with")
+            version = settings.fetch("hugo-version").to_s
+            abort "Tagged Hugo version must be an exact x.y.z pin" unless version.match?(/\A[0-9]+\.[0-9]+\.[0-9]+\z/)
+            extended = settings.fetch("extended", false).to_s
+            abort "Tagged Hugo edition must be true or false" unless ["true", "false"].include?(extended)
+            File.open(ENV.fetch("GITHUB_OUTPUT"), "a") do |output|
+              output.puts "version=#{version}"
+              output.puts "extended=#{extended}"
+            end
+          '
+
+      - name: Install tagged Hugo version
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.156.0'
+          hugo-version: ${{ steps.hugo.outputs.version }}
+          extended: ${{ steps.hugo.outputs.extended }}
 
-      - name: Build site
+      - name: Rebuild tagged site
         run: hugo --minify
 
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Deploy rebuilt site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./public
+          cname: ohanagatsprat.org
 
       - name: Rollback summary
         run: |
           {
-            echo "##  ollback completed"
+            echo "## Tagged deployment rebuilt and published to gh-pages"
             echo ""
-            echo "| Item | Value |"
-            echo "|------|-------|"
-            echo "| Deployment Tag | \`${{ inputs.deployment_tag }}\` |"
-            echo "| Commit | \`$(git rev-parse HEAD)\` |"
-            echo "| Workflow Run | $GITHUB_RUN_NUMBER |"
+            echo "- Deployment: $DEPLOYMENT_TAG"
+            echo "- Source: $(git rev-parse HEAD)"
+            echo "- Theme commit: $(git rev-parse HEAD:themes/beautifulhugo)"
+            echo "- Hugo: $(hugo version)"
+            echo "- Domain: ohanagatsprat.org"
+            echo "- Verify GitHub Pages propagation and both language homepages."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report incomplete rollback
+        if: failure()
+        run: |
+          echo "::error::Rollback did not finish. Inspect this run and gh-pages before retrying; no deployment tags were rotated."

@@ -6,7 +6,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Como la lluvia que da vida, solo necesito tiempo y cariño para volver a confiar"
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

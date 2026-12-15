@@ -6,7 +6,7 @@ images:
 age: "🐾 Joves — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Com la pluja que dona vida, només necessito temps i afecte per tornar a confiar"
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

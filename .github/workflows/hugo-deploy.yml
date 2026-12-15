@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  DEPLOYMENT_TAG_RETENTION: '3'
+  DEPLOYMENT_TAG_RETENTION: '10'
 
 permissions:
   contents: read

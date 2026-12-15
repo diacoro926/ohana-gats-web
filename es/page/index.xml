@@ -62,6 +62,11 @@ Completa el formulario y tu humano-mail se abrirá automáticamente. A veces, un
  placeholder="" required&gt;
 
  
+ &lt;label for="telephone"&gt;Número de teléfono (opcional)&lt;/label&gt;
+ &lt;input type="tel" id="telephone" name="telephone"
+ placeholder=""&gt;
+
+ 
  &lt;label for="message"&gt;Mensaje&lt;/label&gt;
  &lt;textarea id="message" name="message" rows="10" required&gt;&lt;/textarea&gt;
 
@@ -105,17 +110,23 @@ function sendEmail() {
 
  const name = document.getElementById('name').value;
  const email = document.getElementById('email').value;
+ const telephone = document.getElementById('telephone').value;
  const message = document.getElementById('message').value;
 
  const subject = `${"Contacto desde la web" } - ${name}`;
 
  const body =
  `${"Nombre"}: ${name}\n` +
- `${"Correo electrónico"}: ${email}\n\n` +
- `${"Mensaje"}:\n${message}`;
+ `${"Correo electrónico"}: ${email}\n` +
+ (telephone.trim()
+ ? `${"Número de teléfono (opcional)"}: ${telephone}\n`
+ : '') +
+ `\n${"Mensaje"}:\n${message}`;
 
  window.location.href =
  `mailto:Ohanagatsprat@gmail.com?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+
+ return false;
 }
 &lt;/script&gt;</description></item><item><title>Sobre OHANA</title><link>https://ohanagatsprat.org/es/page/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Ohanagatsprat@gmail.com</author><guid>https://ohanagatsprat.org/es/page/about/</guid><description>&lt;h2 id="así-nació-nuestra-familia"&gt;Así nació nuestra familia&lt;/h2&gt;
 &lt;div class="about-carousel"&gt;&lt;div class="about-carousel__slide is-active"&gt;

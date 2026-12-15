@@ -51,9 +51,14 @@ Completa el formulari i el teu humà-mail s&amp;rsquo;obrirà automàticament. A
  placeholder="" required&gt;
 
  
- &lt;label for="email"&gt;Correu electrònic &lt;/label&gt;
+ &lt;label for="email"&gt;Correu electrònic&lt;/label&gt;
  &lt;input type="email" id="email" name="email"
  placeholder="" required&gt;
+
+ 
+ &lt;label for="telephone"&gt;Número de telèfon (opcional)&lt;/label&gt;
+ &lt;input type="tel" id="telephone" name="telephone"
+ placeholder=""&gt;
 
  
  &lt;label for="message"&gt;Missatge&lt;/label&gt;
@@ -99,17 +104,23 @@ function sendEmail() {
 
  const name = document.getElementById('name').value;
  const email = document.getElementById('email').value;
+ const telephone = document.getElementById('telephone').value;
  const message = document.getElementById('message').value;
 
  const subject = `${"Contacto desde la web" } - ${name}`;
 
  const body =
  `${"Nom"}: ${name}\n` +
- `${"Correu electrònic "}: ${email}\n\n` +
- `${"Missatge"}:\n${message}`;
+ `${"Correu electrònic"}: ${email}\n` +
+ (telephone.trim()
+ ? `${"Número de telèfon (opcional)"}: ${telephone}\n`
+ : '') +
+ `\n${"Missatge"}:\n${message}`;
 
  window.location.href =
  `mailto:Ohanagatspray@gmail.com?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+
+ return false;
 }
 &lt;/script&gt;</description></item><item><title>Sobre OHANA</title><link>https://ohanagatsprat.org/ca/page/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Ohanagatsprat@gmail.com</author><guid>https://ohanagatsprat.org/ca/page/about/</guid><description>&lt;h2 id="així-va-néixer-la-nostra-família"&gt;Així va néixer la nostra família&lt;/h2&gt;
 &lt;div class="about-carousel"&gt;&lt;div class="about-carousel__slide is-active"&gt;

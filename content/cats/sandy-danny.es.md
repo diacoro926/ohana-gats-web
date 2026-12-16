@@ -2,7 +2,7 @@
 title: "Sandy & Danny"
 type: "cats"
 images: 
-- "img/cats/DannySandy-1.jpeg"
+- "img/cats/DannyYSandy.jpeg"
 - "img/cats/Danny-1.jpeg"
 - "img/cats/Sandy-1.jpeg"
 - "img/cats/Danny-2.jpeg"

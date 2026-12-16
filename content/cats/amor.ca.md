@@ -14,7 +14,7 @@ adopted: false
 
 - **Perfil:** 🐾 Joves — 6 mesos - 2 anys
 - **Mida:** 🐱 Mitjà — aprox. 3–5 kg
-- **Salut:** ❌Esterilitzat, ✔️Vacunat, ✔️Test Infecciosos(FIV/FeLV), ✔️Desparasitat
+- **Salut:** ✔️Esterilitzat, ✔️Vacunat, ✔️Test Infecciosos(FIV/FeLV), ✔️Desparasitat
 
 📖 **La Meva Història**
 

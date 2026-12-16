@@ -2,7 +2,7 @@
 title: "Jesse&Lynette"
 type: "cats"
 images: 
-  - "img/cats/JesseLynette-2.jpeg"  
+  - "img/cats/JesseLynette-2.jpeg" 
   - "img/cats/Jesse-1.jpeg"
   - "img/cats/Jesse-3.jpeg"
   - "img/cats/Lynette-1.jpeg"  

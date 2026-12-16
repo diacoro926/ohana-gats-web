@@ -15,7 +15,7 @@ Completa el formulari i el teu humà-mail s'obrirà automàticament. A vegades, 
     subjectPrefix="Contacto desde la web"
     labelName="Nom"
     labelEmail="Correu electrònic"
-    labelTelephone="Número de telèfon (opcional)"
+    labelTelephone="Número de telèfon"
     labelMessage="Missatge"
     defaultMessage=``   
     privacyNote=`En enviar-nos aquest correu, tractarem les teves dades únicament per gestionar la sol·licitud. Pots consultar com protegim la teva informació a la nostra [política de privacitat](/privacy/).`

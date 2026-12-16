@@ -599,11 +599,19 @@ class MiniZip {
 
     for (const entry of this.entries) {
       const name = encoder.encode(entry.name);
-      const raw = entry.data instanceof Uint8Array
-        ? entry.data
-        : entry.data instanceof ArrayBuffer
-          ? new Uint8Array(entry.data)
-          : new Uint8Array(await entry.data.arrayBuffer());
+      let raw;
+
+if (typeof entry.data === "string") {
+  raw = encoder.encode(entry.data);
+} else if (entry.data instanceof Uint8Array) {
+  raw = entry.data;
+} else if (entry.data instanceof ArrayBuffer) {
+  raw = new Uint8Array(entry.data);
+} else if (entry.data instanceof Blob) {
+  raw = new Uint8Array(await entry.data.arrayBuffer());
+} else {
+  throw new Error("Formato de archivo no compatible: " + entry.name);
+}
       const crc = crc32(raw);
       const local = join([
         u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),

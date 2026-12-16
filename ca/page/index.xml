@@ -56,7 +56,7 @@ Completa el formulari i el teu humà-mail s&amp;rsquo;obrirà automàticament. A
  placeholder="" required&gt;
 
  
- &lt;label for="telephone"&gt;Número de telèfon (opcional)&lt;/label&gt;
+ &lt;label for="telephone"&gt;Número de telèfon&lt;/label&gt;
  &lt;input type="tel" id="telephone" name="telephone"
  placeholder=""&gt;
 
@@ -113,7 +113,7 @@ function sendEmail() {
  `${"Nom"}: ${name}\n` +
  `${"Correu electrònic"}: ${email}\n` +
  (telephone.trim()
- ? `${"Número de telèfon (opcional)"}: ${telephone}\n`
+ ? `${"Número de telèfon"}: ${telephone}\n`
  : '') +
  `\n${"Missatge"}:\n${message}`;
 

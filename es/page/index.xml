@@ -62,7 +62,7 @@ Completa el formulario y tu humano-mail se abrirá automáticamente. A veces, un
  placeholder="" required&gt;
 
  
- &lt;label for="telephone"&gt;Número de teléfono (opcional)&lt;/label&gt;
+ &lt;label for="telephone"&gt;Número de teléfono&lt;/label&gt;
  &lt;input type="tel" id="telephone" name="telephone"
  placeholder=""&gt;
 
@@ -119,7 +119,7 @@ function sendEmail() {
  `${"Nombre"}: ${name}\n` +
  `${"Correo electrónico"}: ${email}\n` +
  (telephone.trim()
- ? `${"Número de teléfono (opcional)"}: ${telephone}\n`
+ ? `${"Número de teléfono"}: ${telephone}\n`
  : '') +
  `\n${"Mensaje"}:\n${message}`;
 

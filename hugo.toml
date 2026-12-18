@@ -6,12 +6,8 @@ defaultContentLanguage = "es"
 defaultContentLanguageInSubdir = true
 enableEmoji = true
 
-pygmentsStyle = "trac"
-pygmentsUseClasses = true
-pygmentsCodeFences = true
-pygmentsCodefencesGuessSyntax = true
-
 [Params]
+  colorScheme = "light"
   subtitle = "Asociación de gatos Ohana"
   logo = "img/Ohana.png"
   favicon = "img/OhanaIco.ico"
@@ -45,7 +41,7 @@ pygmentsCodefencesGuessSyntax = true
 [languages.es]
   weight = 1
   title = "Ohana"
-  languageName = "Español"
+  label = "Español"
 
   [[languages.es.menu.main]]
     name = "Inicio"
@@ -80,7 +76,7 @@ pygmentsCodefencesGuessSyntax = true
 [languages.ca]
   weight = 2
   title = "Ohana"
-  languageName = "Català"
+  label = "Català"
 
   [[languages.ca.menu.main]]
     name = "Inici"
@@ -112,7 +108,23 @@ pygmentsCodefencesGuessSyntax = true
     url = "page/contact/"
     weight = 6
 
+
+[related]
+  threshold = 80
+  includeNewer = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "keywords"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
 [markup]
+  [markup.highlight]
+    noClasses = false
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true

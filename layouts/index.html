@@ -3,7 +3,7 @@
 
   <!-- Main content box -->
   <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 text-center">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 text-center">
       <h1>{{ .Title }}</h1>
       {{ with .Params.subtitle }}
         <p class="text-muted">{{ . }}</p>
@@ -23,7 +23,7 @@
 </section>
 
       {{ with .Content }}
-        <div class="content-box text-left mt-4">
+        <div class="content-box text-start mt-4">
           {{ . }}
         </div>
       {{ end }}
@@ -33,10 +33,10 @@
   </div>
 
 {{ $cats := where (where site.RegularPages "Section" "cats") ".Params.adopted" "!=" true }}
-{{ $phrases := index site.Data (printf "catphrases.%s" site.Language.Lang) }}
+{{ $phrases := index hugo.Data (printf "catphrases.%s" site.Language.Lang) }}
 <!-- Featured Cat -->
 <div class="row mt-4">
-  <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+  <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
 
     <h3 class="text-center mb-3">{{ i18n "cat_of_the_month" }}</h3>
 
@@ -64,7 +64,7 @@
             image: {{ with index $cat.Params.images 0 }}{{ . | absURL }}{{ else }}""{{ end }},
             age: {{ $cat.Params.age | default "" }},
             gender: {{ $cat.Params.gender | default "" }},
-            summary: {{ $cat.Params.summary | default "" }}
+            summary: {{ index $cat.Params "summary" | default "" }}
           }{{ if lt (add $i 1) (len $cats) }},{{ end }}
           {{- end }}
         ];
@@ -98,7 +98,7 @@
                 <a href="${cat.url}">
                   <img src="${cat.image}"
                        alt="${cat.title}"
-                       class="img-responsive img-rounded center-block"
+                       class="img-fluid rounded mx-auto d-block"
                        loading="lazy">
                 </a>
               </div>

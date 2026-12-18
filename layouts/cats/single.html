@@ -68,12 +68,12 @@
         </p>
 
         <!-- Summary -->
-        {{ with .Params.summary }}
+        {{ with index .Params "summary" }}
           <p class="cat-detail-summary font-weight-bold">{{ . }}</p>
         {{ end }}
 
         <!-- Full content -->
-        <div class="cat-detail-content text-left mt-3">
+        <div class="cat-detail-content text-start mt-3">
           {{ .Content }}
         </div>
 

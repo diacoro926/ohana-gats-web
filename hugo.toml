@@ -112,7 +112,6 @@ pygmentsCodefencesGuessSyntax = true
     url = "page/contact/"
     weight = 6
 
-
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

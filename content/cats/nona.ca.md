@@ -2,7 +2,7 @@
 title: "Nona"
 type: "cats"
 images: 
-  - "img/cats/Nona-1.jpeg" 
+  - "img/cats/Nona-2.jpeg" 
 age: "🐈 Madura — 7–10 anys"
 gender: "🐱♀ Femella"
 summary: "Nona, set anys d'amor esperant un allotjament"

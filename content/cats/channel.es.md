@@ -2,7 +2,9 @@
 title: "Channel"
 type: "cats"
 images: 
-  - "img/cats/Channel-1.jpeg"  
+  - "img/cats/ChannelFerros-1.jpeg" 
+  - "img/cats/ChannelFerros-2.jpeg"
+  - "img/cats/ChannelFerros-3.jpeg"
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♀ Hembra"
 summary: "Channel , La gatita que nos enseño a que rendirse no es una opción"

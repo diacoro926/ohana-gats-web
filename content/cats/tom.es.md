@@ -2,7 +2,7 @@
 title: "Tom"
 type: "cats"
 images: 
-  - "img/cats/Tom-1.jpeg" 
+  - "img/cats/Tom-2.jpeg" 
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Tom, nuestro adorable gatito vaquita 🤍🐮🖤"
@@ -13,7 +13,6 @@ adopted: false
 
 - **Perfil:** 🐾 Jóvenes — 6 meses–2 años
 - **Tamaño:** [Completar]
-- **Fecha de entrada a Ohana:** [Completar mes/año]
 - **Salud:** ✔️Esterilizado, ✔️Vacunado, ✔️Test Infeciosas(FIV/FeLV), ✔️Desparasitado
 
 📖 **Mi Historia**

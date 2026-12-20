@@ -2,7 +2,9 @@
 title: "Channel"
 type: "cats"
 images: 
-  - "img/cats/Channel-1.jpeg" 
+  - "img/cats/ChannelFerros-1.jpeg" 
+  - "img/cats/ChannelFerros-2.jpeg"
+  - "img/cats/ChannelFerros-3.jpeg"
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♀ Femella"
 summary: "Canal , El gatet que ens va ensenyar que rendir-se no és una opció"

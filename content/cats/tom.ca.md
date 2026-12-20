@@ -2,18 +2,19 @@
 title: "Tom"
 type: "cats"
 images: 
-  - "img/cats/Tom-1.jpeg" 
-age: ""
-gender: "🐱♀ Femella"
+  - "img/cats/Tom-2.jpeg" 
+age: "🐾 Joventut — 6 mesos-2 anys"
+gender: "🐱♂ Mascle"
 summary: "Tom, el nostre adorable gatet vaquita 🤍🐮🖤"
 adopted: false
 ---
 
 🐾 **Les Meves Dades**
 
-- **Perfil:** [Completar]
-- **Mida:** [Completar]
+- **Perfil:** 🐾 Joventut — 6 mesos-2 anys
+- **Mida:** 🐭 Petit: fins a 3 kg aprox.
 - **Salut:** ✔️Esterilitzat, ✔️Vacunat, ✔️Test Infecciosos(FIV/FeLV), ✔️Desparasitat
+
 
 📖 **La Meva Història**
 

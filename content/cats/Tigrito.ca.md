@@ -5,7 +5,7 @@ images:
   - "img/cats/Tigrito-1.jpeg"
   - "img/cats/Tigrito-2.jpeg"
   - "img/cats/Tigrito-3.jpeg"
-age: "1 año y medio"
+age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Tigrito: El rei del churu i els jocs"
 adopted: false
@@ -13,9 +13,10 @@ adopted: false
 
 🐾 **Les Meves Dades**
 
-- **Perfil:** Adults joves
-- **Mida:** Mitjana
+- **Perfil:** 🐾 Joventut — 6 mesos-2 anys
+- **Mida:** 🐱 Mitjana — aprox. 3–5 kg
 - **Salut:** ✔️Esterilitzat, ✔️Vacunat, ✔️Test Infecciosos(FIV/FeLV), ✔️Desparasitat
+
 
 📖 **La Meva Història**
 

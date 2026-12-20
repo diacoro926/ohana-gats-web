@@ -7,7 +7,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "Adopción conjunta"
 summary: "Dos hermanitos súper cariñosos que buscan una familia para llenar de amor"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

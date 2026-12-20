@@ -1,10 +1,10 @@
 ---
 title: "Palestina"
 type: "cats"
-images: 
-- "img/cats/Palestina-2.jpeg"
-- "img/cats/Palestina-1.jpeg" 
+images:  
+- "img/cats/Palestina-4.jpeg" 
 - "img/cats/Palestina-3.jpeg" 
+- "img/cats/Palestina-5.jpeg" 
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♀ Femella"
 summary: "Una mare valenta que ja protegia la seva i que avui només necessita aprendre a ser cuidada."

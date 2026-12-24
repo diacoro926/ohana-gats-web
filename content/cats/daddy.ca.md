@@ -8,7 +8,7 @@ images:
 age: "🐣 Gatets — 0–6 mesos"
 gender: "🐱♂ Mascle"
 summary: "Papà, un petit raig de sol que està començant a confiar ☀️"
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

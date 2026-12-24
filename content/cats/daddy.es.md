@@ -8,7 +8,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "🐱♂ Macho"
 summary: "Daddy, un rayito de sol que empieza a confiar ☀️"
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

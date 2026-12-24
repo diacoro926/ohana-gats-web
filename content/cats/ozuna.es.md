@@ -7,7 +7,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "🐱♂ Macho"
 summary: "Ozuna, un pequeño artista con mucho amor que dar 🎶"
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

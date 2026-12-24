@@ -8,7 +8,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Dulce y pausado, prefiere observar el mundo desde su rincón favorito."
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

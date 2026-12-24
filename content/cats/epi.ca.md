@@ -8,7 +8,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Dolç i pausat, prefereix observar el món des del seu racó preferit."
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

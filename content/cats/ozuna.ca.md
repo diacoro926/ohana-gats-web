@@ -7,7 +7,7 @@ images:
 age: " 🐣 Gatets — 0–6 mesos"
 gender: "🐱♂ Mascle"
 summary: "Ozuna, una petita artista amb molt d'amor per donar 🎶"
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

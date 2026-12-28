@@ -2,7 +2,9 @@
 title: "Jade"
 type: "cats"
 images: 
-  - "img/cats/Jade-1.jpeg" 
+  - "img/cats/Jade-4.jpeg" 
+  - "img/cats/Jade-2.jpeg" 
+  - "img/cats/Jade-3.jpeg" 
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♀ Hembra"
 summary: "Jade: la atigrada tímida que se deja querer despacito."

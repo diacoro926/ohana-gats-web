@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatets — 0–6 mesos"
 gender: "🐱♀ Femella"
 summary: "La Perla, una joia que comença a brillar ✨"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

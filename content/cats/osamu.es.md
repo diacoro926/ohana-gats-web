@@ -2,7 +2,8 @@
 title: "Osamu"
 type: "cats"
 images: 
-  - "img/cats/Osamu-1.jpeg"  
+  - "img/cats/Osamu-2.jpeg" 
+  - "img/cats/Osamu-3.jpeg" 
 age: ""
 gender: "🐱♂ Macho"
 summary: "🖤🤍 OSAMU, Esperando un nuevo capitulo lleno de amor"

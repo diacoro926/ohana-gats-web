@@ -6,7 +6,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Tom, el nostre adorable gatet vaquita 🤍🐮🖤"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

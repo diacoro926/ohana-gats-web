@@ -2,9 +2,9 @@
 title: "Kira"
 type: "cats"
 images:
-- "img/cats/Kira-1New.jpeg"
-- "img/cats/Kira-2.jpeg"
 - "img/cats/Kira-3.jpeg"
+- "img/cats/Kira-2.jpeg"
+- "img/cats/Kira-4.jpeg"
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♀ Hembra"
 summary: "Con paciencia y amor, puede convertirse en tu compañero inseparable."

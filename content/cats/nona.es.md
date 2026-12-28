@@ -3,6 +3,7 @@ title: "Nona"
 type: "cats"
 images: 
   - "img/cats/Nona-2.jpeg" 
+  - "img/cats/Nona-1.jpeg" 
 age: "🐈 Maduros — 7–10 años"
 gender: "🐱♀ Hembra"
 summary: "Nona, siete añitos de amor esperando un hogar"

@@ -2,7 +2,9 @@
 title: "Jade"
 type: "cats"
 images: 
-  - "img/cats/Jade-1.jpeg" 
+  - "img/cats/Jade-4.jpeg" 
+  - "img/cats/Jade-2.jpeg" 
+  - "img/cats/Jade-3.jpeg" 
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♀ Femella"
 summary: "Jade: la tímida tabby que es deixa estimar a poc a poc."

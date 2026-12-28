@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "🐱♀ Hembra"
 summary: "La Perla, una joyita que empieza a brillar ✨"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

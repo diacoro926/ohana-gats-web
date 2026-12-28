@@ -6,7 +6,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Tom, nuestro adorable gatito vaquita 🤍🐮🖤"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

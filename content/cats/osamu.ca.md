@@ -2,7 +2,8 @@
 title: "Osamu"
 type: "cats"
 images: 
-  - "img/cats/Osamu-1.jpeg" 
+  - "img/cats/Osamu-2.jpeg" 
+  - "img/cats/Osamu-3.jpeg" 
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "🖤🤍 OSAMU, Esperant un nou capítol ple d'amor"

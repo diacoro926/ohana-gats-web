@@ -2,6 +2,7 @@
 title: "Niki"
 type: "cats"
 images:
+- "img/cats/NikiNew-1.jpeg"
 - "img/cats/Niki-1.jpeg"
 - "img/cats/Niki-2.jpeg"
 age: "1 Años"

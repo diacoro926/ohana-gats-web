@@ -23,6 +23,7 @@ enableEmoji = true
   showRelatedPosts = true
   since = 2024
   hideAuthor = true
+  toc = false
 
 [Params.author]
   instagram = "adopta.gats.prat/"

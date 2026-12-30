@@ -8,7 +8,7 @@ images:
 age: "🐾 Joventut — 6 mesos-2 anys"
 gender: "🐱♂ Mascle"
 summary: "Tigrito: El rei del churu i els jocs"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

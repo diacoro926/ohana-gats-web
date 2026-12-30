@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatets — 0-6 mesos"
 gender: "🐱♂ Mascle"
 summary: "En Kiko, un angelet de pelatge blanc amb petits tocs de color i molt d'amor per donar."
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

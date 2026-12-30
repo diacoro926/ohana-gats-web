@@ -8,7 +8,7 @@ images:
 age: "🐾 Joves — 6 mesos - 2 anys"
 gender: "🐱♀ Femella"
 summary: "La Wendy, una croquetona d'ulls verds i cor enorme, preparada per conquerir la seva nova llar."
-adopted: false
+adopted: yes
 ---
 
 🐾 **Les Meves Dades**

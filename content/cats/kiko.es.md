@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "🐱♂ Macho"
 summary: "Kiko, un angelito de pelaje blanco con pequeñas pinceladas de color y mucho amor para dar."
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

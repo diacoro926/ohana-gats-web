@@ -8,7 +8,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♂ Macho"
 summary: "Tigrito: El rey del churu y de los juegos"
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

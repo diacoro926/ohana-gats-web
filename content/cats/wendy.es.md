@@ -8,7 +8,7 @@ images:
 age: "🐾 Jóvenes — 6 meses–2 años"
 gender: "🐱♀ Hembra"
 summary: "Wendy, una croquetona de ojos verdes y corazón enorme, lista para conquistar su nuevo hogar."
-adopted: false
+adopted: yes
 ---
 
 🐾 **Mis Datos**

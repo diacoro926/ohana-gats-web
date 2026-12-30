@@ -79,6 +79,16 @@ footer a {
   color: #2a292f !important;
 }
 
+.navbar-brand {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-custom > .container-fluid > .d-flex {
+    margin-left: auto;
+  }
+}
+
 footer {
   padding: 20px 0;
   font-size: 0.9rem;
@@ -118,6 +128,16 @@ input[type="submit"] {
 button:hover,
 input[type="submit"]:hover {
   background-color: #f1c4ea;
+}
+
+/* Disabled buttons stay in place, faded, with their background kept. */
+.btn:disabled,
+button:disabled,
+.btn:disabled:hover,
+button:disabled:hover {
+  background-color: #91b9f4;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* ============================================================
@@ -348,6 +368,17 @@ input[type="submit"]:hover {
   }
 }
 
+/* Keeps the list-card watermark centred on the photo and within its width. */
+.cat-image-wrapper {
+  position: relative;
+  container-type: inline-size;
+}
+
+.cat-image-wrapper .adopted-watermark {
+  font-size: min(3rem, 10cqw);
+  padding: 6px 12px;
+}
+
 
 
 
@@ -568,11 +599,12 @@ input[type="submit"]:hover {
   width: 130px !important;
   height: 130px !important;
 }
+
 .navbar-custom .avatar-container {
   bottom: auto;
   top: 100%;
-}   
-   
+}
+
 .avatar-img {
   width: 100%;
   height: 100%;

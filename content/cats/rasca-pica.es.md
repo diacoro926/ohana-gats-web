@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatitos — 0–6 meses"
 gender: "Adopción conjunta"
 summary: "Dos hermanitos, mil aventuras y un sueño: encontrar un hogar juntos."
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**

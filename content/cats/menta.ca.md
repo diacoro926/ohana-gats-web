@@ -7,7 +7,7 @@ images:
 age: "2-5 meses"
 gender: "🐱♀ Femella"
 summary: "Frescor de menta i un toc tendre per endolcir la teva llar."
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

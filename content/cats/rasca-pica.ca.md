@@ -6,7 +6,7 @@ images:
 age: "🐣 Gatets — 0-6 mesos"
 gender: "adopció conjunta"
 summary: "Dos germanets, mil aventures i un somni: trobar una llar junts."
-adopted: false
+adopted: true
 ---
 
 🐾 **Les Meves Dades**

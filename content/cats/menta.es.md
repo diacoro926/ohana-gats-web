@@ -7,7 +7,7 @@ images:
 age: "2-5 meses"
 gender: "🐱♀ Hembra"
 summary: "Frescor de menta y un toque tierno para endulzar tu hogar."
-adopted: false
+adopted: true
 ---
 
 🐾 **Mis Datos**
